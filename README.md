@@ -301,6 +301,30 @@ bash infra/scripts/fix-flarum-url.sh
 
 3. Browser hart neu laden (`Ctrl+F5`).
 
+
+
+### 5.1.1 Flarum-SSO/Erweiterungen nachinstallieren
+
+Flarum selbst bringt kein externes SSO (z. B. JWT/OIDC) "out of the box" mit.
+Wenn du SSO nutzen willst, installiere eine passende Flarum-Extension und setze
+danach den passenden Mobile-Pfad in `FLARUM_SSO_PATH`.
+
+1. In `infra/.env` gewünschte Composer-Pakete hinterlegen:
+
+```env
+FLARUM_EXTENSIONS=vendor/deine-sso-extension
+```
+
+2. Stack starten und Extensions installieren:
+
+```bash
+docker compose --env-file infra/.env -f infra/docker-compose.yml -f infra/docker-compose.admin.yml up -d
+bash infra/scripts/install-flarum-extensions.sh
+```
+
+3. Danach im Flarum-Admin die Extension aktivieren/konfigurieren und in der App den
+   tatsächlichen Route-Pfad setzen, z. B. `--dart-define=FLARUM_SSO_PATH=/sso/mobile`.
+
 ### 5.2 Alles gemeinsam starten
 
 ```bash
